@@ -1,0 +1,7 @@
+### $ObjectRecord.parent.output_type: $ObjectRecord.name
+
+$objectRecord.description
+
+#### $ObjectRecord.name Attributes
+
+$ObjectRecord.fields_json.toUnorderedList()

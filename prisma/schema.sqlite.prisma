@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Brand {
+  id          Int     @id @default(autoincrement())
+  userId      Int     @map("user_id")
+  orgId       Int     @map("org_id")
+  name        String
+  description String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  targetAudiences TargetAudience[]
+
+  @@index([orgId], name: "idx_brands_org_id")
+  @@map("brands")
+}
+
+model TargetAudience {
+  id          Int     @id @default(autoincrement())
+  userId      Int     @map("user_id")
+  orgId       Int     @map("org_id")
+  brandId     Int     @map("brand_id")
+  name        String
+  description String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  brand Brand @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@index([brandId], name: "idx_target_audiences_brand_id")
+  @@index([orgId], name: "idx_target_audiences_org_id")
+  @@map("target_audiences")
+}
+
+enum CategoryStatus {
+  draft
+  active
+  archive
+}
+
+enum AdvisorPromptStatus {
+  draft
+  active
+  archive
+}
+
+model Category {
+  id              Int             @id @default(autoincrement())
+  owner_id        Int
+  org_id          Int
+  name            String
+  status          CategoryStatus  @default(draft)
+  sort_id         Int             @default(0)
+  org_name        String?         @map("org_name")
+  owner_email     String?         @map("owner_email")
+
+  created_at      DateTime        @default(now())
+  updated_at      DateTime        @updatedAt
+  deleted_at      DateTime?
+
+  advisor_prompts AdvisorPrompt[]
+
+  @@index([org_id, status, sort_id])
+  @@index([owner_id])
+  @@index([deleted_at])
+}
+
+model AdvisorPrompt {
+  id                 Int                @id @default(autoincrement())
+
+  owner_id           Int
+  org_id             Int
+
+  owner_email        String
+  owner_name         String
+
+  name               String
+
+  category_id        Int?
+  category           Category?          @relation(fields: [category_id], references: [id], onDelete: SetNull)
+
+  status             AdvisorPromptStatus @default(draft)
+  sort_id            Int                @default(0)
+
+  prompt             String
+
+  required_objects   String?            // comma-separated; parse in app
+
+  create_output      Boolean            @default(false)
+
+  output_type        String?
+  output_fields_json String?            // JSON stored as text by design
+  output_parent_type String?
+
+  next_template_id   Int?
+  next_template      AdvisorPrompt?     @relation("AdvisorPromptNextTemplate", fields: [next_template_id], references: [id], onDelete: SetNull)
+
+  created_at         DateTime           @default(now())
+  updated_at         DateTime           @updatedAt
+  deleted_at         DateTime?
+
+  previous_templates AdvisorPrompt[]    @relation("AdvisorPromptNextTemplate")
+  object_records    ObjectRecord[]
+
+  @@index([org_id, status, sort_id])
+  @@index([owner_id])
+  @@index([category_id])
+  @@index([next_template_id])
+  @@index([deleted_at])
+}
+
+model ObjectRecord {
+  id                 Int            @id @default(autoincrement())
+
+  owner_id           Int
+  org_id             Int
+
+  owner_email        String
+  owner_name         String
+  org_name           String
+
+  name               String
+
+  template_id        Int?
+  template           AdvisorPrompt? @relation(fields: [template_id], references: [id], onDelete: SetNull)
+
+  parent_id          Int?
+  parent             ObjectRecord?  @relation("ObjectRecordParent", fields: [parent_id], references: [id], onDelete: SetNull)
+  children           ObjectRecord[] @relation("ObjectRecordParent")
+
+  fields_json        String?        // JSON stored as text by design
+  description        String?
+
+  created_at         DateTime        @default(now())
+  updated_at         DateTime        @updatedAt
+  deleted_at         DateTime?
+
+  @@index([org_id])
+  @@index([owner_id])
+  @@index([template_id])
+  @@index([parent_id])
+  @@index([deleted_at])
+
+  @@map("object")
+}

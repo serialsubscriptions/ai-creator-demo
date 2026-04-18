@@ -1,0 +1,30 @@
+/* bridge.delete-brand-button.css: Styles for the Delete Brand Button using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root).
+   Includes disabled/loading state and error message. */
+
+.delete-brand-button__button {
+  background-color: var(--bs-danger); /* Warm red for danger action */
+  color: var(--bs-white);
+  border: none;
+  padding: 0.25rem 0.5rem; /* py-1 px-2 */
+  border-radius: var(--bs-border-radius);
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500; /* font-medium */
+  cursor: pointer;
+}
+
+.delete-brand-button__button:hover {
+  background-color: var(--bs-danger-text-emphasis); /* Darker warm red for hover */
+}
+
+.delete-brand-button__button:disabled {
+  background-color: var(--bs-secondary); /* Neutral gray for disabled */
+  cursor: not-allowed;
+}
+
+.delete-brand-button__error {
+  color: var(--bs-danger); /* Warm red for error text */
+  font-size: 0.75rem; /* text-xs */
+  margin-top: 0.25rem; /* mt-1 */
+}
+

@@ -1,0 +1,33 @@
+/* bridge.target-create-page.css: Styles for the Target Create Page using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root). */
+
+.target-create-page {
+  padding: 1.5rem; /* p-6 */
+  max-width: 42rem; /* max-w-xl */
+  margin: 0 auto;
+}
+
+.target-create-page__back {
+  margin-bottom: 1rem; /* mb-4 */
+  font-size: 0.875rem;
+  color: var(--bs-link-color);
+  text-decoration: underline;
+}
+
+.target-create-page__back:hover {
+  color: var(--bs-link-hover-color);
+}
+
+.target-create-page__title {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 600; /* font-semibold */
+  margin-bottom: 1rem; /* mb-4 */
+  color: var(--bs-heading-color);
+}
+
+.target-create-page__intro {
+  font-size: 0.875rem; /* text-sm */
+  color: var(--bs-secondary-color);
+  margin-bottom: 1rem; /* mb-4 */
+}
+

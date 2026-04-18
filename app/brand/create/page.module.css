@@ -1,0 +1,16 @@
+/* bridge.brand-create-page.css: Styles for the Brand Create Page using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root). */
+
+.brand-create-page {
+  padding: 1.5rem; /* p-6 */
+  max-width: 42rem; /* max-w-xl */
+  margin: 0 auto;
+}
+
+.brand-create-page__title {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 600; /* font-semibold */
+  margin-bottom: 1rem; /* mb-4 */
+  color: var(--bs-heading-color);
+}
+

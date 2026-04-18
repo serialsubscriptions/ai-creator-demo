@@ -1,0 +1,30 @@
+/* bridge.edit-brand-button.css: Styles for the Edit Brand Button using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root).
+   Includes disabled state. Note: Use .edit-brand-button__button for button elem, .edit-brand-button__link for anchor. */
+
+.edit-brand-button__button,
+.edit-brand-button__link {
+  background-color: var(--bs-primary); /* Warm red-orange for edit action */
+  color: var(--bs-white);
+  border: none;
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  border-radius: var(--bs-border-radius);
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.edit-brand-button__button:hover,
+.edit-brand-button__link:hover {
+  background-color: var(--bs-primary-text-emphasis); /* Darker warm for hover */
+}
+
+.edit-brand-button__button--disabled,
+.edit-brand-button__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--bs-primary); /* Keep base but dimmed */
+}
+

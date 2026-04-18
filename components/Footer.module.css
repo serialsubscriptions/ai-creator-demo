@@ -1,0 +1,21 @@
+/* bridge.footer.css: Styles for the footer using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root).
+   Simple and grounding, with subtle warmth for the copyright text. */
+
+.footer {
+  background-color: var(--bs-body-bg); /* Warm off-white for consistency with header */
+  color: var(--bs-secondary-color); /* Muted neutral for subtle text */
+  border-top: var(--bs-border-width) solid var(--bs-border-color); /* Soft separation from content */
+  padding: 1rem 0;
+  text-align: center;
+  font-family: var(--bs-body-font-family);
+  font-size: 0.875rem;
+}
+
+.footer__copyright {
+  margin: 0;
+  color: var(--bs-secondary); /* Desaturated warm gray for readability and warmth */
+}
+
+
+

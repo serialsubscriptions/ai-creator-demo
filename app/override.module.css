@@ -1,0 +1,7 @@
+/* override.module.css: Component-specific theme override styles.
+   Note: For global CSS variable overrides and component class overrides, 
+   add them to globals.css instead (since it's a regular CSS file, not a module).
+   
+   This file can be used for local component overrides that need CSS module scoping.
+   For targeting global/hashed class names, use globals.css instead.
+   */

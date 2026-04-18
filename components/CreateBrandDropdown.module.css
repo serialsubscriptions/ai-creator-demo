@@ -1,0 +1,69 @@
+/* bridge.create-brand-dropdown.css: Styles for the Create Brand Dropdown using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root).
+   Includes states for hover, focus, disabled, and open menu. */
+
+.create-brand-dropdown {
+  position: relative;
+}
+
+.create-brand-dropdown__toggle {
+  background-color: var(--bs-primary); /* Warm red-orange for primary action */
+  color: var(--bs-white); /* High contrast white text */
+  border: none;
+  padding: 0.5rem 1rem; /* Equivalent to py-2 px-4 */
+  border-radius: var(--bs-border-radius);
+  font-size: var(--bs-body-font-size); /* text-sm equivalent */
+  font-weight: var(--bs-body-font-weight); /* Medium font */
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* gap-1 */
+  cursor: pointer;
+}
+
+.create-brand-dropdown__toggle:hover,
+.create-brand-dropdown__toggle:focus {
+  background-color: var(--bs-primary-text-emphasis); /* Darker warm for hover */
+  color: var(--bs-white);
+}
+
+.create-brand-dropdown__toggle:disabled,
+.create-brand-dropdown__toggle.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--bs-primary); /* Keep primary but dimmed */
+}
+
+.create-brand-dropdown__toggle[aria-expanded="true"] {
+  background-color: var(--bs-primary-text-emphasis); /* Indicate open state */
+}
+
+.create-brand-dropdown__menu {
+  position: absolute;
+  right: 0;
+  margin-top: 0.5rem; /* mt-2 */
+  width: 12rem; /* w-48 */
+  background-color: var(--bs-white); /* Warm off-white */
+  border: var(--bs-border-width) solid var(--bs-border-color); /* Subtle warm gray border */
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow);
+  z-index: 10;
+}
+
+.create-brand-dropdown__menu-inner {
+  padding: 0.25rem 0; /* py-1 */
+}
+
+.create-brand-dropdown__item {
+  display: block;
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+  font-size: 0.875rem; /* text-sm */
+  color: var(--bs-body-color); /* Neutral warm text */
+  text-decoration: none;
+}
+
+.create-brand-dropdown__item:hover,
+.create-brand-dropdown__item:focus {
+  background-color: var(--bs-light); /* Subtle warm hover bg */
+  color: var(--bs-body-color);
+}
+

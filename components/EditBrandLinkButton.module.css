@@ -1,0 +1,30 @@
+/* bridge.edit-brand-links-button.css: Styles for the Edit Brand Links Button using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root).
+   Includes disabled state. Note: Smaller variant; use .edit-brand-links-button__button for button elem, .edit-brand-links-button__link for anchor. */
+
+.edit-brand-links-button__button,
+.edit-brand-links-button__link {
+  background-color: var(--bs-primary); /* Warm red-orange for edit action */
+  color: var(--bs-white);
+  border: none;
+  padding: 0.25rem 0.5rem; /* py-1 px-2 */
+  border-radius: var(--bs-border-radius);
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500; /* font-medium */
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.edit-brand-links-button__button:hover,
+.edit-brand-links-button__link:hover {
+  background-color: var(--bs-primary-text-emphasis); /* Darker warm for hover */
+}
+
+.edit-brand-links-button__button--disabled,
+.edit-brand-links-button__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--bs-primary); /* Keep base but dimmed */
+}
+

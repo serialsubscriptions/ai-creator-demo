@@ -1,0 +1,307 @@
+/* Bridge CSS for React: Mapping Drupal-inspired classes to Bootstrap variables.
+   Use these classes on React elements (e.g., <button className={styles.button}>).
+   Adapted for warm, empathetic palette with high contrast. Includes states like hover/focus. */
+
+/* Button Classes */
+.button {
+    color: var(--bs-primary);
+    background-color: var(--bs-white);
+    border: solid 2px currentColor;
+    padding: 0.5rem 1rem;
+    border-radius: var(--bs-border-radius);
+    cursor: pointer;
+    font-family: var(--bs-body-font-family);
+  }
+  
+  .button:hover,
+  .button:focus {
+    color: var(--bs-primary-text-emphasis);
+    background: none;
+    border: solid 2px currentColor;
+  }
+  
+  .button:focus {
+    outline: 2px solid var(--bs-primary-border-subtle);
+    outline-offset: 2px;
+  }
+  
+  .button:active {
+    color: var(--bs-primary);
+    border-color: currentColor;
+  }
+  
+  .button:disabled,
+  .button.is-disabled {
+    color: var(--bs-secondary);
+    border-color: var(--bs-secondary);
+    background-color: var(--bs-light);
+    cursor: not-allowed;
+  }
+  
+  .button--primary {
+    color: var(--bs-white);
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+  }
+  
+  .button--primary:hover,
+  .button--primary:focus {
+    color: var(--bs-white);
+    background-color: var(--bs-primary-text-emphasis);
+    border-color: var(--bs-primary-text-emphasis);
+  }
+  
+  .button--primary:active {
+    color: var(--bs-white);
+    background-color: var(--bs-primary);
+  }
+  
+  .button--primary:disabled,
+  .button--primary.is-disabled {
+    color: var(--bs-white);
+    background-color: var(--bs-secondary);
+  }
+  
+  .button--small {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+  }
+  
+  .button--icon-back {
+    /* Add icon via pseudo-element or child; uses currentColor for borders */
+    display: flex;
+    align-items: center;
+  }
+  
+  .button--danger {
+    color: var(--bs-white);
+    background-color: var(--bs-danger);
+    border-color: var(--bs-danger);
+  }
+  
+  .button--danger:hover,
+  .button--danger:focus {
+    color: var(--bs-white);
+    background-color: var(--bs-danger-text-emphasis);
+    border-color: var(--bs-danger-text-emphasis);
+  }
+  
+  .button--danger:disabled,
+  .button--danger.is-disabled {
+    color: var(--bs-white);
+    background-color: var(--bs-secondary);
+  }
+  
+  /* Message/Alert Classes (e.g., for <div className={styles.messages}> ) */
+  .messages {
+    color: var(--bs-body-color);
+    background-color: var(--bs-light);
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    padding: 1rem;
+    border-radius: var(--bs-border-radius);
+  }
+  
+  .messages--status {
+    color: var(--bs-success-text-emphasis);
+    background-color: var(--bs-success-bg-subtle);
+    border-color: var(--bs-success-border-subtle);
+  }
+  
+  .messages--warning {
+    color: var(--bs-warning-text-emphasis);
+    background-color: var(--bs-warning-bg-subtle);
+    border-color: var(--bs-warning-border-subtle);
+  }
+  
+  .messages--error {
+    color: var(--bs-danger-text-emphasis);
+    background-color: var(--bs-danger-bg-subtle);
+    border-color: var(--bs-danger-border-subtle);
+  }
+  
+  /* Form Element Classes (e.g., for wrappers around <input> or <select>) */
+  .form-item--error {
+    color: var(--bs-form-invalid-color);
+    border-color: var(--bs-form-invalid-border-color);
+  }
+  
+  .form-required {
+    color: var(--bs-danger); /* For labels or markers */
+  }
+  
+  .form-actions .button {
+    /* Use with nested buttons */
+  }
+  
+  /* Navigation and Link Classes (e.g., for <a className={styles.link}> or nav components) */
+  .link {
+    color: var(--bs-link-color);
+    text-decoration: var(--bs-link-decoration);
+  }
+  
+  .link:hover,
+  .link:focus {
+    color: var(--bs-link-hover-color);
+  }
+  
+  .tabs__link {
+    color: var(--bs-secondary-color);
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+    padding: 0.5rem 1rem;
+  }
+  
+  .tabs__link:hover {
+    color: var(--bs-primary);
+    border-bottom-color: var(--bs-primary-border-subtle);
+  }
+  
+  .tabs__link.is-active {
+    color: var(--bs-emphasis-color);
+    border-bottom-color: var(--bs-primary);
+  }
+  
+  .pager__link {
+    color: var(--bs-link-color);
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .pager__link:hover {
+    color: var(--bs-link-hover-color);
+    background-color: var(--bs-light);
+  }
+  
+  .pager__link.is-active {
+    color: var(--bs-primary-text-emphasis);
+    background-color: var(--bs-primary-bg-subtle);
+  }
+  
+  .menu__item {
+    list-style: none;
+  }
+  
+  .menu__item .link {
+    color: var(--bs-link-color);
+  }
+  
+  .menu__item .link:hover {
+    color: var(--bs-link-hover-color);
+  }
+  
+  /* Other UI Element Classes */
+  .progress__bar {
+    background-color: var(--bs-primary);
+    height: 0.5rem;
+    border-radius: var(--bs-border-radius);
+  }
+  
+  .breadcrumb__link {
+    color: var(--bs-link-color);
+  }
+  
+  .breadcrumb__link:hover {
+    color: var(--bs-link-hover-color);
+  }
+  
+  .dropbutton {
+    color: var(--bs-primary);
+    background-color: var(--bs-white);
+    border: var(--bs-border-width) solid var(--bs-primary);
+    padding: 0.5rem 1rem;
+  }
+  
+  .dropbutton:hover {
+    color: var(--bs-primary-text-emphasis);
+    background: none;
+  }
+  
+  .node--promoted {
+    color: var(--bs-warning-text-emphasis);
+    background-color: var(--bs-warning-bg-subtle);
+    padding: 1rem;
+  }
+  
+  .field--type-boolean .field__item {
+    /* For custom checkboxes */
+    accent-color: var(--bs-primary); /* Modern browsers use accent-color for checks */
+  }
+  
+  /* Additional Combinations (e.g., for <a className={`${styles.button} ${styles['button--primary']}`}> ) */
+  .button.link,
+  .link.button {
+    color: var(--bs-primary);
+    background: none;
+    border: none;
+    text-decoration: underline;
+  }
+  
+  .button--primary.link,
+  .link.button--primary {
+    color: var(--bs-primary);
+    text-decoration: none;
+  }
+  
+  .alert,
+  .alert-primary {
+    color: var(--bs-primary-text-emphasis);
+    background-color: var(--bs-primary-bg-subtle);
+    border-color: var(--bs-primary-border-subtle);
+    padding: 1rem;
+  }
+  
+  .alert-success {
+    color: var(--bs-success-text-emphasis);
+    background-color: var(--bs-success-bg-subtle);
+    border-color: var(--bs-success-border-subtle);
+  }
+  
+  .alert-warning {
+    color: var(--bs-warning-text-emphasis);
+    background-color: var(--bs-warning-bg-subtle);
+    border-color: var(--bs-warning-border-subtle);
+  }
+  
+  .alert-danger {
+    color: var(--bs-danger-text-emphasis);
+    background-color: var(--bs-danger-bg-subtle);
+    border-color: var(--bs-danger-border-subtle);
+  }
+  
+  .form-wrapper {
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    padding: 1rem;
+  }
+  
+  .form-item {
+    color: var(--bs-body-color);
+    margin-bottom: 1rem;
+  }
+  
+  .form-item input:focus,
+  .form-item select:focus {
+    border-color: var(--bs-primary-border-subtle);
+    box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+  }
+  
+  /* Utility Classes (for quick application in React components) */
+  .text-primary { color: var(--bs-primary) !important; }
+  .text-secondary { color: var(--bs-secondary) !important; }
+  .text-success { color: var(--bs-success) !important; }
+  .text-danger { color: var(--bs-danger) !important; }
+  .text-warning { color: var(--bs-warning) !important; }
+  .text-info { color: var(--bs-info) !important; }
+  
+  .bg-primary { background-color: var(--bs-primary) !important; }
+  .bg-secondary { background-color: var(--bs-secondary) !important; }
+  .bg-success { background-color: var(--bs-success) !important; }
+  .bg-danger { background-color: var(--bs-danger) !important; }
+  .bg-warning { background-color: var(--bs-warning) !important; }
+  .bg-info { background-color: var(--bs-info) !important; }
+  .bg-light { background-color: var(--bs-light) !important; }
+  .bg-dark { background-color: var(--bs-dark) !important; }
+  
+  .border-primary { border-color: var(--bs-primary) !important; }
+  .border-secondary { border-color: var(--bs-secondary) !important; }
+  .border-success { border-color: var(--bs-success) !important; }
+  .border-danger { border-color: var(--bs-danger) !important; }
+  .border-warning { border-color: var(--bs-warning) !important; }
+  .border-info { border-color: var(--bs-info) !important; }

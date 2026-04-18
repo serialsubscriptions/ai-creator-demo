@@ -1,0 +1,123 @@
+/* bridge.brand-detail.css: Styles for the Brand Detail Page using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root).
+   Includes table hover states. */
+
+.brand-detail {
+  padding: 1.5rem; /* p-6 */
+  max-width: 64rem; /* max-w-4xl */
+  margin: 0 auto;
+}
+
+.brand-detail__back {
+  margin-bottom: 1.5rem; /* mb-6 */
+  font-size: 0.875rem;
+  color: var(--bs-link-color);
+  text-decoration: underline;
+}
+
+.brand-detail__back:hover {
+  color: var(--bs-link-hover-color);
+}
+
+.brand-detail__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem; /* mb-6 */
+}
+
+.brand-detail__title {
+  font-size: 1.875rem; /* text-3xl */
+  font-weight: 600; /* font-semibold */
+  color: var(--bs-heading-color);
+}
+
+.brand-detail__content {
+  padding: 1.5rem; /* p-6 */
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  background-color: var(--bs-white);
+  border-radius: var(--bs-border-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* space-y-6 */
+}
+
+.brand-detail__section {
+  /* Base */
+}
+
+.brand-detail__section--description {
+  /* Specific */
+}
+
+.brand-detail__section--target-audiences {
+  padding-top: 1.5rem; /* pt-6 */
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.brand-detail__section-title {
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 600; /* font-semibold */
+  margin-bottom: 0.5rem; /* mb-2 */
+  color: var(--bs-heading-color);
+}
+
+.brand-detail__description {
+  color: var(--bs-body-color);
+  white-space: pre-wrap;
+}
+
+.brand-detail__subsection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.brand-detail__empty {
+  font-style: italic;
+  color: var(--bs-secondary-color);
+}
+
+.brand-detail__table-wrapper {
+  overflow-x: auto;
+}
+
+.brand-detail__table {
+  min-width: 100%;
+  border-collapse: collapse;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+.brand-detail__table thead tr {
+  background-color: var(--bs-light);
+}
+
+.brand-detail__table th {
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  text-align: left;
+  font-weight: 600;
+}
+
+.brand-detail__table td {
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  font-size: 0.875rem;
+}
+
+.brand-detail__table tbody tr:hover {
+  background-color: var(--bs-light);
+}
+
+.brand-detail__footer {
+  padding-top: 1.5rem; /* pt-6 */
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+  font-size: 0.875rem; /* text-sm */
+  color: var(--bs-secondary-color);
+}
+
+.brand-detail__footer p {
+  margin: 0;
+}
+

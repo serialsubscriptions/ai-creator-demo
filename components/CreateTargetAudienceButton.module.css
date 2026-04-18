@@ -1,0 +1,30 @@
+/* bridge.create-target-audience-button.css: Styles for the Create Target Audience Button using BEM classes, bridged to Bootstrap variables from the warm palette.
+   Ensures empathetic, warm theme with high contrast. Assumes Bootstrap vars are defined globally (e.g., in :root).
+   Includes disabled state. Note: Use .create-target-audience-button__button for button elem, .create-target-audience-button__link for anchor. */
+
+.create-target-audience-button__button,
+.create-target-audience-button__link {
+  background-color: var(--bs-success); /* Warm green alternative for 'create' action */
+  color: var(--bs-white);
+  border: none;
+  padding: 0.375rem 0.75rem; /* py-1.5 px-3 */
+  border-radius: var(--bs-border-radius);
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.create-target-audience-button__button:hover,
+.create-target-audience-button__link:hover {
+  background-color: var(--bs-success-text-emphasis); /* Darker warm for hover */
+}
+
+.create-target-audience-button__button--disabled,
+.create-target-audience-button__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--bs-success); /* Keep base but dimmed */
+}
+

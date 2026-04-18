@@ -1,0 +1,50 @@
+{
+  "name": "ai-startup-advisor",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon --watch . --ext ts,tsx,js,jsx,json,css --ignore .next/ --ignore node_modules/ --exec \"next dev -p 3000\"",
+    "build": "NODE_ENV=production npm run build:prod",
+    "start": "next start -p 3000",
+    "start:dev": "npm run prisma:generate:dev && npm start",
+    "lint": "eslint",
+    "prisma:generate:dev": "prisma generate --schema=prisma/schema.sqlite.prisma",
+    "prisma:generate:prod": "prisma generate --schema=prisma/schema.postgres.prisma",
+    "prisma:migrate:dev": "prisma db push --schema=prisma/schema.sqlite.prisma --skip-generate",
+    "prisma:migrate:prod": "prisma migrate deploy --schema=prisma/schema.postgres.prisma",
+    "prisma:migration:create": "npx prisma migrate dev --schema=prisma/schema.postgres.prisma --name init",
+    "build:dev": "NODE_ENV=development npm run _build:dev",
+    "_build:dev": "DATABASE_URL=${DATABASE_URL:-file:./dev.db} npm run prisma:generate:dev && npm run prisma:migrate:dev && NODE_ENV=production next build",
+    "build:prod": "DATABASE_URL=${DATABASE_URL:-postgresql://placeholder} npm run prisma:generate:prod && next build",
+    "migrate:prod": "npm run prisma:migrate:prod"
+  },
+  "dependencies": {
+    "@ai-sdk/langchain": "^1.0.104",
+    "@ai-sdk/openai": "^2.0.73",
+    "@ai-sdk/react": "^2.0.102",
+    "@langchain/core": "^1.1.0",
+    "@langchain/openai": "^1.1.3",
+    "@material/web": "^2.4.1",
+    "@prisma/client": "^6.19.0",
+    "@serialsubscriptions/platform-integration": "^0.86.0",
+    "ai": "^5.0.102",
+    "ioredis": "^5.10.1",
+    "isomorphic-dompurify": "^2.33.0",
+    "marked": "^17.0.1",
+    "next": "^15.5.6",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^10.0.1",
+    "eslint-config-next": "^0.2.4",
+    "nodemon": "^3.1.11",
+    "prisma": "^6.19.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
